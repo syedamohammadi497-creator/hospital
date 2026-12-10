@@ -1,0 +1,73 @@
+{% extends 'hospital/base.html' %}
+
+{% block content %}
+
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+
+        <h1>Meet Our Doctors</h1>
+
+        <p>Our experienced medical professionals.</p>
+
+    </div>
+
+    <div class="row">
+
+        {% for doctor in doctors %}
+
+        <div class="col-lg-4 col-md-6 mb-4">
+
+            <div class="card shadow h-100">
+
+                {% if doctor.image %}
+
+                <img src="{{ doctor.image }}"
+                     class="card-img-top doctor-img"
+                     alt="{{ doctor.name }}">
+
+                {% endif %}
+
+                <div class="card-body text-center">
+
+                    <h4>{{ doctor.name }}</h4>
+
+                    <h6 class="text-primary">
+                        {{ doctor.specialization }}
+                    </h6>
+
+                    <p>{{ doctor.qualification }}</p>
+
+                    <p>
+                        Experience:
+                        {{ doctor.experience }} Years
+                    </p>
+
+                    <p>{{ doctor.description }}</p>
+
+                    <a href="{% url 'booking' %}"
+                       class="btn btn-primary">
+
+                        Book Appointment
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p class="text-center">
+            No doctors are currently available.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
